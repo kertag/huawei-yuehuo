@@ -25,7 +25,7 @@
     </style>
     <button class="fab" title="统计已上架应用本月月活">月活统计</button>
     <section class="shade"><div class="panel">
-      <header><div><h2>华为应用月活统计</h2><div class="sub">本月目标：每个应用 400 MAU</div></div><button class="refresh">刷新数据</button><button class="close" title="关闭">×</button></header>
+      <header><div><h2>华为月活助手</h2><div class="sub">本月目标：每个应用 400 MAU</div></div><button class="refresh">刷新数据</button><button class="close" title="关闭">×</button></header>
       <main><div class="loading">正在获取全部应用数据（每页 50 条）…</div></main>
     </div></section>`;
   document.documentElement.appendChild(host);

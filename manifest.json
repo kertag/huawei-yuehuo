@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "华为应用月活统计",
+  "name": "华为月活助手",
   "version": "1.0.0",
-  "description": "统计华为开发者联盟已上架应用的本月 MAU 与 400 MAU 达标进度。",
+  "description": "批量统计华为开发者联盟与 AppGallery Connect 已上架应用的本月 MAU 和 400 月活目标进度。",
   "permissions": ["scripting", "storage", "activeTab"],
   "host_permissions": [
     "https://developer.huawei.com/*",
@@ -18,7 +18,7 @@
     }
   ],
   "action": {
-    "default_title": "查看华为应用月活",
+    "default_title": "华为月活助手",
     "default_popup": "popup.html"
   }
 }
