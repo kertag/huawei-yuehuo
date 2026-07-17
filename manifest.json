@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "华为应用月活统计",
+  "version": "1.0.0",
+  "description": "统计华为开发者联盟已上架应用的本月 MAU 与 400 MAU 达标进度。",
+  "permissions": ["scripting", "storage", "activeTab"],
+  "host_permissions": [
+    "https://developer.huawei.com/*",
+    "https://agc-drcn.developer.huawei.com/*",
+    "https://svc-drcn.developer.huawei.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://developer.huawei.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "查看华为应用月活",
+    "default_popup": "popup.html"
+  }
+}
