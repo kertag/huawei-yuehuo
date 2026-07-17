@@ -6,8 +6,36 @@ let meta = {};
 let page = 1;
 let query = "";
 const main = document.getElementById("main");
+const pinButton = document.getElementById("pin");
+const isPinnedWindow = new URLSearchParams(location.search).get("pinned") === "1";
+
+if (isPinnedWindow) {
+  pinButton.textContent = "已置顶";
+  pinButton.classList.add("pinned");
+  pinButton.disabled = true;
+} else {
+  pinButton.addEventListener("click", openPinnedWindow);
+}
+
 document.getElementById("refresh").addEventListener("click", load);
 load();
+
+async function openPinnedWindow() {
+  pinButton.disabled = true;
+  try {
+    await chrome.windows.create({
+      url: chrome.runtime.getURL("popup.html?pinned=1"),
+      type: "popup",
+      width: 820,
+      height: 660,
+      focused: true
+    });
+    window.close();
+  } catch (error) {
+    pinButton.disabled = false;
+    pinButton.title = `打开独立窗口失败：${error.message}`;
+  }
+}
 
 async function load() {
   main.innerHTML = '<div class="message">正在获取全部应用数据（每页 50 条）…</div>';
